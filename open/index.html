@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open 🎁</title>
+<meta property="og:title" content="Open 🎁">
+<meta property="og:image" content="https://hny2027.github.io/HappyNewYear2027/gift.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Nunito:wght@900&family=Mali:wght@500;600&family=Sriracha&display=swap">
+<style>
+:root{--sky:#12061a;--deep:#07030c;--coral:#f58fc0;--peach:#ffe3f2;--paper:#f7f3f6;--ink:#2c1a2b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--deep);color:var(--peach);font:16px/1.6 Anuphan,"Noto Sans Thai",sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#sky{background:radial-gradient(circle max(75vw,42vh) at 50% 38%,#a03a86aa,#4a1a4a77 45%,#1a0a2200),linear-gradient(#0b0410,#0a0614 50%,#050308)}
+#stars,#front{pointer-events:none}.scene{will-change:opacity}
+button,.file{font:600 17px/1.2 Anuphan,sans-serif;min-height:48px;padding:12px 26px;border:0;border-radius:99px;background:var(--coral);color:#2b0b0c;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px 20px 84px;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.on{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-label="ท้องฟ้ากลางคืนกับหิมะ"></canvas><canvas id="stars" aria-hidden="true"></canvas><canvas id="front" aria-hidden="true"></canvas>
+
+<style>
+#env{position:relative;width:min(80vw,340px);height:auto;aspect-ratio:3/2;padding:0;border-radius:12px;background:#e6dde4;box-shadow:0 24px 50px #0008;perspective:900px;animation:bob 4s ease-in-out infinite}
+#env svg{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;overflow:visible}
+#flap{transform-origin:50% 0;transition:transform .8s}
+.open #flap{transform:scaleY(-.8)}
+#seal{transition:opacity .3s}.open #seal{opacity:0}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hand{font:26px/1.4 Sriracha,cursive;margin:0;text-align:center;text-wrap:balance}
+</style>
+<section class="scene on" id="s1">
+<button id="env" aria-label="เปิดซองจดหมาย">
+<svg viewBox="0 0 300 200"><path d="M0 200 0 12 150 118 300 12V200z" fill="#efe8ed"/><path d="M0 200 128 96q22-16 44 0L300 200z" fill="#f7f3f6"/>
+<path id="flap" d="M8 0H292q12 4 4 14L166 116q-16 12-32 0L4 14Q-4 4 8 0z" fill="#fbf8fa" stroke="#d3c6d0"/>
+<g id="seal"><path d="M150 72c14-3 31 7 33 24 2 19-13 35-33 34-19 0-35-14-33-33 1-15 15-26 33-25z" fill="#d4488f"/><circle cx="150" cy="101" r="23" fill="#ee6bab"/><path d="M150 115c-24-15-14-29-5-26q4 1 5 5 1-4 5-5c9-3 19 11-5 26z" fill="#a92c6c"/></g></svg>
+</button>
+<p class="hand" id="tapline"></p>
+</section>
+
+<style>
+#paper{width:min(100%,430px);max-height:66vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:14px;padding:26px 24px;box-shadow:0 24px 50px #0008}
+#paper p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:600 17px/1.85 Mali,Sriracha,cursive;letter-spacing:.035em;color:#57515b}
+#paper .hand{text-align:start;margin-bottom:10px;font-size:25px;font-weight:600}
+#paper #from{text-align:end;margin:14px 0 0;font-size:21px}
+#s2{padding:14px 18px 18px;gap:16px}#paper{padding:0;max-height:calc(100% - 64px);flex:0 1 auto}#sheet{position:relative;padding:22px 24px 20px}
+#msg span{display:block;margin-bottom:14px}#msg span:last-child{margin:0}
+@media(max-height:620px){#sheet{padding:14px 20px 14px}#paper p#msg{font-size:15.5px;line-height:1.6}#msg span{margin-bottom:9px}#paper .cat{width:92px!important}#paper .snow{width:66px!important}}
+#paper p{filter:url(#lead);color:#5a5560;letter-spacing:0}
+#paper b{display:inline-block;font-weight:inherit;white-space:nowrap}#paper i{display:inline-block;font-style:normal;margin-right:.055em}
+#paper svg{position:absolute;fill:none;stroke:#77707c;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible;filter:url(#pencil)}
+#paper .cat{right:20px;top:14px;width:116px}#paper .snow{left:22px;bottom:14px;width:78px}#paper .s-a{right:146px;top:26px;width:20px}#paper .s-b{left:116px;bottom:74px;width:15px}#paper .s-c{right:26px;bottom:78px;width:17px}
+#paper #from{padding-top:30px}
+</style>
+<section class="scene" id="s2">
+<article id="paper"><div id="sheet">
+<svg class="cat" viewBox="0 0 126 112" role="img" aria-label="แมวใส่หมวกปาร์ตี้"><defs><filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/></filter><filter id="lead" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".9" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.55" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></defs>
+<path d="M41 80Q25 73 29 52L31 30Q32 26 36 29L47 38Q60 34 73 38L84 29Q88 26 89 30L91 52Q95 73 79 80Q104 84 104 104Q61 108 16 104Q16 84 41 80"/><path d="M104 100q17 2 15-15-2-11-10-6"/><path d="M50 36L60 8 71 36M55 24l11-2M52 32l17-3"/><circle cx="60" cy="5" r="3.5"/><path d="M47 56v3M73 56v3" stroke-width="4"/><path d="M54 65q3 4 6 0 3 4 6 0M35 61l-11-2M35 67l-11 2M85 61l11-2M85 67l11 2M48 104q0-9 7-9M72 104q0-9-7-9"/></svg>
+<svg class="s-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10z"/></svg>
+<svg class="snow" viewBox="0 0 96 112" role="img" aria-label="สโนว์แมนถือกล่องของขวัญ"><path d="M27 48Q14 36 23 22 33 9 47 15 63 22 57 40 55 46 52 48"/><path d="M27 48Q40 55 53 48L55 55Q40 63 25 55zM47 58l5 15 8-3-6-13"/><path d="M24 57Q4 72 11 92 17 106 40 106 58 106 65 97"/><path d="M33 29v3M47 29v3" stroke-width="4"/><path d="M40 34l9 3-9 2M34 42q6 4 12 0"/><path d="M14 71L3 60M7 64l-5 2M61 74h28v24H61zM61 82h28M75 74v24M75 74q-11-3-7-9 5-3 7 9 2-12 8-9 3 6-8 9"/></svg>
+<svg class="s-b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10z"/></svg>
+<svg class="s-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg><p class="hand" id="to"></p><p id="msg"></p><p class="hand" id="from"></p></div></article>
+<button id="gift">เปิดของขวัญปีใหม่</button>
+</section>
+
+<style>
+#s3{justify-content:flex-end;pointer-events:none}#s3 button{pointer-events:auto}
+#again{background:#ffe3f226;color:var(--peach)}
+</style>
+<section class="scene" id="s3">
+<p class="hand" id="line">ลองหมุนกาแล็กซีดูสิ</p>
+<button id="form">รวมดวงดาว</button><button id="again" hidden>ดูอีกครั้ง</button>
+</section>
+
+<style>
+#edit{position:fixed;right:14px;bottom:14px;min-height:44px;padding:10px 18px;font-size:15px;background:#2a1230;color:var(--peach)}
+#panel{width:min(94vw,440px);max-height:88vh;border:0;border-radius:18px;padding:22px;background:#2a1230;color:var(--peach)}
+#panel::backdrop{background:#000a}
+#panel label{display:block;margin-bottom:12px;font-weight:600}
+#panel input,#panel textarea{display:block;width:100%;margin-top:4px;padding:11px;font:16px/1.5 Anuphan,sans-serif;border:1px solid #7c4d80;border-radius:10px;background:#12061a;color:#fff}
+#panel small{display:block;font-size:14px;margin-bottom:14px}
+</style>
+<button id="edit">ใส่ชื่อ รูป ข้อความ</button>
+<dialog id="panel" aria-label="ปรับแต่งจดหมาย">
+<label>ชื่อผู้รับ<input id="f-to" maxlength="40"></label>
+<label>ข้อความในจดหมาย<textarea id="f-msg" rows="8"></textarea></label>
+<label>ลงชื่อ<input id="f-from" maxlength="40"></label>
+<label>รูปผู้รับ<input id="f-photo" type="file" accept="image/*"></label>
+<small id="note" role="status">รูปหน้าชัด พื้นหลังเรียบ จะออกมาสวยที่สุด ค่าที่ใส่ตรงนี้เป็นตัวอย่างในเครื่องคุณ คนอื่นที่เปิดลิงก์ยังไม่เห็น</small>
+<button id="done">ดูตัวอย่าง</button>
+</dialog>
+
+<script>
+{
+// แก้ค่าจริงตรงนี้ก่อนส่ง: photo ใส่เป็น data:image/... และ editable:false เพื่อซ่อนปุ่มแก้ไข
+const CARD={to:'พี่ตอง',from:'จากน้องฟลุ๊ค',photo:'',editable:false,
+msg:`สวัสดีปีใหม่นะพี่ตอง
+
+ขอบคุณสำหรับปีที่ผ่านมา ขอบคุณที่คอยช่วย คอยรับฟัง และคอยเป็นห่วงกันเสมอ
+
+ปีนี้ขอให้พี่สุขภาพแข็งแรง ได้พักบ้าง เจอแต่คนดี ๆ และขอให้เรื่องที่ตั้งใจไว้สำเร็จทุกเรื่อง
+
+มีอะไรให้ช่วยก็บอกได้เลย`};
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const card={...CARD};
+// เขียนทีละตัวให้เอียงและสูงต่ำไม่เท่ากันเหมือนลายมือ โดยยังตัดบรรทัดตามคำ
+const write=(el,t)=>{el.textContent='';let n=7;const rnd=()=>((n=n*16807%2147483647)/2147483647-.5);
+ const words=self.Intl?.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(t)].map(x=>x.segment):null,cut=self.Intl?.Segmenter&&new Intl.Segmenter('th',{granularity:'grapheme'});
+ if(!words){el.textContent=t;return}
+ let box=el;if(el.id==='msg'){box=document.createElement('span');el.append(box)}
+ for(const w of words){if(/^\n+$/.test(w)&&box!==el){if(box.childNodes.length){box=document.createElement('span');el.append(box)}continue}if(!w.trim()){box.append(w);continue}const b=document.createElement('b');for(const g of cut.segment(w)){const i=document.createElement('i');i.textContent=g.segment;i.style.transform=`translateY(${(rnd()*1.7).toFixed(2)}px) rotate(${(rnd()*6).toFixed(1)}deg) scale(${(1+rnd()*.09).toFixed(3)})`;b.append(i)}box.append(b)}};
+const text=()=>{write($('to'),'ถึง'+card.to);write($('msg'),card.msg);write($('from'),card.from);$('tapline').textContent='เปิดดูสิ'+card.to};
+const show=n=>{for(const i of[1,2,3])$('s'+i).classList.toggle('on',i===n);scene=n};
+let scene=1,W=0,H=0,D=1,goal=0,m=0,yaw=0,spin=0,tilt=1.12,drag=null,gal=0;
+text();for(const k of['to','msg','from']){$('f-'+k).value=card[k];$('f-'+k).addEventListener('input',e=>{card[k]=e.target.value;text()})}
+$('edit').hidden=!CARD.editable;
+
+const cv=$('sky'),back=cv.getContext('2d'),fr=$('front'),front=fr.getContext('2d'),pt=$('stars');let c=back,dust=null,moved=true;
+const size=()=>{W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2,Math.max(1,Math.sqrt(1.6e6/(W*H))));for(const e of[cv,fr,pt]){e.width=W*D;e.height=H*D}
+ dust=document.createElement('canvas');dust.width=W*D;dust.height=H*D;const x=dust.getContext('2d');x.scale(D,D);x.fillStyle='#ffe9dc';for(const[a,b,s]of stars){x.globalAlpha=.25+s*.3;x.fillRect(a*W,b*H,s,s)}moved=true};
+const stars=[...Array(130)].map(()=>[Math.random(),Math.random(),Math.random()*1.4+.4]);
+size();addEventListener('resize',size);
+
+// ให้การ์ดจอคำนวณตำแหน่งดาวทุกจุดเอง เครื่องจะได้ไม่กระตุก
+let gl=null,U={},fresh=true;
+const boot=()=>{gl=pt.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,powerPreference:'high-performance'});if(!gl)return;
+ const V=`attribute vec4 A;attribute vec4 B;uniform vec4 v;uniform vec4 b;uniform vec4 q;uniform vec3 e;varying vec3 C;varying float O;
+ void main(){float k=clamp(q.x*1.5-A.w*.5,0.,1.);k=k*k*(3.-2.*k);float a=A.y+q.y,x=cos(a)*A.x,y=sin(a)*A.x,z=1./(1.+y*q.z*.28);
+ vec2 g=vec2(x,y*q.w-A.z*q.z)*b.z*z,p=B.xy*e.xy;float w=sin(k*3.14159)*b.z*.25*(A.w-.5);vec2 s=b.xy+mix(g,p,k)+w;
+ gl_Position=vec4(s.x/v.x*2.-1.,1.-s.y/v.y*2.,0.,1.);float l=clamp(mix(B.w/13.,B.z,k),0.,1.);
+ float r=mix(1.+B.w*.05,.9+1.1*B.z,k);gl_PointSize=max(1.6,r*1.9*v.z);C=vec3(70.+185.*min(1.,l*1.4),22.+212.*l,72.+176.*l)/255.;O=v.w;}`,
+ F=`precision mediump float;varying vec3 C;varying float O;void main(){float d=length(gl_PointCoord-.5)*2.;float a=max(1.-smoothstep(.5,.72,d),.22*(1.-smoothstep(.5,1.,d)))*O;vec3 c=mix(vec3(1.),C,smoothstep(0.,.4,d)*.6+.4);gl_FragColor=vec4(c*a,a);}`;
+ const pr=gl.createProgram();for(const[t,x]of[[gl.VERTEX_SHADER,V],[gl.FRAGMENT_SHADER,F]]){const h=gl.createShader(t);gl.shaderSource(h,x);gl.compileShader(h);gl.attachShader(pr,h)}
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){gl=null;return}gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+ for(const[n,o]of[['A',0],['B',16]]){const l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,32,o)}
+ for(const n of['v','b','q','e'])U[n]=gl.getUniformLocation(pr,n);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);fresh=moved=true};
+try{boot()}catch{gl=null}
+pt.addEventListener('webglcontextlost',e=>e.preventDefault());pt.addEventListener('webglcontextrestored',boot);
+let key='';
+const points=(R,cx,cy,pw,ph,sy,cty)=>{if(fresh){const f=new Float32Array(N*8);P.forEach((p,i)=>f.set([p.r,p.a,p.z,p.d,p.x,p.y,p.t,p.g],i*8));gl.bufferData(gl.ARRAY_BUFFER,f,gl.STATIC_DRAW);fresh=false;moved=true}
+ const k=m===1&&gal>.995?'done':'';if(k&&k===key&&!moved)return;key=k;moved=false;
+ gl.viewport(0,0,pt.width,pt.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform4f(U.v,W,H,D,gal);gl.uniform4f(U.b,cx,cy,R,0);gl.uniform4f(U.q,m,yaw%6.283185307,sy,cty);gl.uniform3f(U.e,pw,ph,0);gl.drawArrays(gl.POINTS,0,N)};
+
+// จุดดาว: แต่ละจุดมีที่อยู่ในกาแล็กซี และที่อยู่ในรูป
+const GW=88,GH=110,N=GW*GH,L=14,P=[];
+for(let i=0;i<N;i++){const r=Math.pow(Math.random(),.62),arm=i%2*Math.PI,s=(Math.random()+Math.random()-1)*.55;
+ P.push({r,a:arm+r*8.5+s,z:(Math.random()-.5)*.09*(1.3-r),g:Math.min(L-1,Math.floor((1-r*.75)*L*(.45+Math.random()*.55))),d:Math.random(),t:0})}
+const order=P.map((_,i)=>i).sort(()=>Math.random()-.5);
+const tone=[...Array(L)].map((_,i)=>{const k=i/(L-1);return `rgb(${Math.round(70+185*Math.min(1,k*1.4))},${Math.round(22+212*k)},${Math.round(72+176*k)})`});
+const lanes=[-.94,-.7,-.47,-.25,.25,.47,.7,.94];
+const words=['新年快乐','Feliz año nuevo','สวัสดีปีใหม่','Bonne année','Happy New Year','새해 복 많이 받으세요','Chúc mừng năm mới','あけましておめでとう'].map((w,i)=>({w,y:lanes[i],r:Math.max(.55,Math.sqrt(1-lanes[i]**2)),a:i*2.4+.9}));
+// วาดคำพร้อมแสงเรืองเก็บไว้ก่อน จะได้ลื่นบนมือถือ
+const ink=()=>{for(const w of words){const e=w.c=document.createElement('canvas'),x=e.getContext('2d'),f='600 60px Anuphan,"Noto Sans Thai",sans-serif';x.font=f;w.w2=x.measureText(w.w).width;e.width=w.w2+72;e.height=140;x.font=f;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.shadowColor='#ff62bd';x.shadowBlur=26;x.fillText(w.w,e.width/2,70);x.shadowBlur=8;x.fillText(w.w,e.width/2,70)}};
+ink();document.fonts?.ready.then(ink);
+const orbit=(front,R,cx,cy,al)=>{for(const w of words){const a=w.a+yaw*1.15,d=Math.sin(a);if((d>=0)!==front)continue;const n=(d+1)/2,k=(12+7*n)/60,half=w.w2*k/2,amp=Math.max(0,Math.min(w.r*R,W/2-half-14));c.globalAlpha=al*(.16+.84*n*n*(3-2*n));const ww=w.c.width*k,hh=140*k;c.drawImage(w.c,cx+Math.cos(a)*amp-ww/2,cy+w.y*R+d*R*.035-hh/2,ww,hh)}};
+
+const o=document.createElement('canvas');o.width=GW;o.height=GH;const q=o.getContext('2d',{willReadFrequently:true});
+const sample=img=>{q.fillStyle='#000';q.fillRect(0,0,GW,GH);
+ if(img){const k=Math.max(GW/img.width,GH/img.height),w=img.width*k,h=img.height*k;q.drawImage(img,(GW-w)/2,(GH-h)*.35,w,h)}
+ else{const g=q.createLinearGradient(0,0,GW,GH);g.addColorStop(0,'#fff');g.addColorStop(1,'#999');q.fillStyle=q.strokeStyle=g;q.lineWidth=3;q.strokeRect(4.5,4.5,GW-9,GH-9);q.textAlign='center';q.textBaseline='alphabetic';for(const[w,z,y]of[['HAPPY',21,31],['NEW',21,51],['YEAR',21,71],['2027',30,98]]){q.font=`900 ${z}px Arial,Helvetica,sans-serif`;q.fillText(w,GW/2,y)}}
+ const d=q.getImageData(0,0,GW,GH).data,l=[];for(let i=0;i<N;i++)l.push(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11);
+ const s=[...l].sort((a,b)=>a-b),lo=img?s[N*.03|0]:0,hi=Math.max(lo+1,img?s[N*.97|0]:255);
+ for(let i=0;i<N;i++){const x=i%GW,y=i/GW|0,e=img?Math.min(1,Math.min(x,GW-1-x,y,GH-1-y)/7+.05):1,p=P[order[i]];
+  p.x=x/GW-.5;p.y=y/GH-.5;p.t=Math.max(0,Math.min(1,(l[i]-lo)/(hi-lo)))*e}fresh=true};
+const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+// คำตอนจบ: เรียงด้วยจุดดาวชั้นเดียว ไล่เก็บขอบตัวอักษรก่อนแล้วค่อยเติมข้างใน
+let dot=0;
+const paint=(x,fill)=>{x.fillStyle=x.strokeStyle=fill;
+ x.textAlign='center';x.textBaseline='alphabetic';const F='Nunito,"Arial Rounded MT Bold",Arial,sans-serif',fit=(w,to)=>{x.font='900 20px '+F;return 20*to/x.measureText(w).width};
+ const z=Math.min(27,fit('HAPPY',80)),y=Math.min(38,fit('2027',80));for(const[w,k,at]of[['HAPPY',z,24],['NEW',z,47],['YEAR',z,70],['2027',y,102]]){x.font=`900 ${k}px ${F}`;x.fillText(w,GW/2,at)}};
+const word=()=>{const K=4,a=document.createElement('canvas');a.width=GW*K;a.height=GH*K;const x=a.getContext('2d');x.scale(K,K);paint(x,'#fff');
+ const d=x.getImageData(0,0,a.width,a.height).data,hit=(u,v)=>d[((v|0)*a.width+(u|0))*4+3]>140;let A=0;for(let i=3;i<d.length;i+=4)A+=d[i]>140;
+ const W4=a.width,g=Math.sqrt(A/N)*.86,cells=new Map(),pts=[],edge=[],inner=[];
+ for(let v=1;v<a.height-1;v++)for(let u=1;u<W4-1;u++)if(hit(u,v))(hit(u-1,v)&&hit(u+1,v)&&hit(u,v-1)&&hit(u,v+1)?inner:edge).push([u,v]);
+ const mix=l=>{for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
+ const put=(l,gap)=>{for(const[u,v]of l){const X=u/g|0,Y=v/g|0;let ok=1;for(let i=-2;i<3&&ok;i++)for(let j=-2;j<3&&ok;j++)for(const q of cells.get((Y+i)*999+X+j)||[])if((q[0]-u)**2+(q[1]-v)**2<gap*gap){ok=0;break}
+  if(ok){const k=Y*999+X;cells.has(k)?cells.get(k).push([u,v]):cells.set(k,[[u,v]]);pts.push([u,v])}}};
+ put(edge,g*.72);put(mix(inner),g);
+ mix(pts);P.forEach((p,i)=>{const[u,v]=pts[i%pts.length];p.x=u/W4-.5;p.y=v/a.height-.5;p.t=.6+.4*Math.random()**1.5});dot=1;fresh=true};
+if(!card.photo){word();document.fonts?.load('900 20px Nunito').then(word).catch(()=>{})}else load(card.photo).then(sample).catch(()=>{});
+
+// หิมะ
+const lan=document.createElement('canvas');lan.width=lan.height=80;{const x=lan.getContext('2d');x.translate(40,40);x.strokeStyle='#fff';x.lineWidth=4;x.lineCap='round';for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-34);x.moveTo(-9,-31);x.lineTo(0,-22);x.lineTo(9,-31);x.moveTo(-8,-19);x.lineTo(0,-11);x.lineTo(8,-19);x.stroke()}}
+const fly=[...Array(46)].map((_,i)=>({x:(i*.381+.05)%1,y:(i*.617)%1.1,s:i%3?.05+(i%4)*.02:.2+(i%5)*.05,p:i}));
+const core=document.createElement('canvas');core.width=core.height=256;{const x=core.getContext('2d'),h=x.createRadialGradient(128,128,0,128,128,128);h.addColorStop(0,'#ffffff');h.addColorStop(.25,'#ff9ddc99');h.addColorStop(1,'#ff5fc000');x.fillStyle=h;x.fillRect(0,0,256,256)}
+let last=0,lit=false;
+const frame=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;c=back;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.clearRect(0,0,cv.width,cv.height);c.drawImage(dust,0,0);c.setTransform(D,0,0,D,0,0);
+ gal+=((scene===3?1:0)-gal)*(calm?1:Math.min(1,dt*2.5));if(scene===3&&gal>.996)gal=1;
+ for(const f of fly){if(!calm)f.y+=dt*(.03+f.s*.16);if(f.y>1.05)f.y=-.06;const w=80*f.s,x=f.x*W+(calm?0:Math.sin(now/1900+f.p)*12),y=f.y*H;c.globalAlpha=(.5+f.s*1.3)*(1-gal*.75);if(f.s<.15){c.fillStyle='#fff';c.beginPath();c.arc(x,y,w*.32,0,7);c.fill()}else{c.save();c.translate(x,y);c.rotate(f.p+(calm?0:now/5000));c.drawImage(lan,-w/2,-w/2,w,w);c.restore()}}
+ if(lit){front.setTransform(1,0,0,1,0,0);front.clearRect(0,0,fr.width,fr.height);lit=false}
+ if(gal>.01){pt.style.visibility='';
+  m=calm?goal:Math.max(0,Math.min(1,m+(goal>m?dt/2.6:-dt/1.6)*(goal===m?0:1)));
+  if(!drag){if(!calm)yaw+=dt*.22;yaw+=spin;spin*=.95}
+  const R=Math.min(W*.47,H*.34),cx=W/2,cy=H*.4,ph=Math.min(H*.6,W*.92*GH/GW),pw=ph*GW/GH,sy=Math.sin(tilt),cty=Math.cos(tilt),wa=gal*Math.max(0,1-m*3);
+  if(wa>0)orbit(false,R,cx,cy,wa);
+  if(gl)points(R,cx,cy,pw,ph,sy,cty);
+  c=front;c.setTransform(D,0,0,D,0,0);
+  if(!gl){lit=true;for(let i=0;i<N;i+=2){const p=P[i],k0=Math.max(0,Math.min(1,m*1.5-p.d*.5)),k=k0*k0*(3-2*k0),a=p.a+yaw,x=Math.cos(a)*p.r,y=Math.sin(a)*p.r,z=1/(1+y*sy*.28),w=Math.sin(k*Math.PI)*R*.25*(p.d-.5),s=1.4+k;
+   c.globalAlpha=gal;c.fillStyle=tone[Math.round(Math.min(L-1,p.g*(1-k)+p.t*(L-1)*k))];c.fillRect(cx+x*R*z*(1-k)+p.x*pw*k+w,cy+(y*cty-p.z*sy)*R*z*(1-k)+p.y*ph*k+w,s,s)}}
+  if(wa>0){lit=true;c.globalAlpha=wa;c.drawImage(core,cx-R*.3,cy-R*.3,R*.6,R*.6);orbit(true,R,cx,cy,wa)}
+ }else pt.style.visibility='hidden';
+ requestAnimationFrame(frame)};
+requestAnimationFrame(frame);
+
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;spin=-(e.clientX-drag[0])*.006;yaw+=spin;tilt=Math.max(.2,Math.min(1.4,tilt-(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY]});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{drag=null});
+$('env').addEventListener('click',()=>{$('env').classList.add('open');setTimeout(()=>show(2),calm?0:800)});
+const reset=()=>{goal=0;m=0;$('env').classList.remove('open');$('form').hidden=false;$('again').hidden=true;$('line').textContent='ลองหมุนกาแล็กซีดูสิ';show(1)};
+$('gift').addEventListener('click',()=>show(3));
+$('form').addEventListener('click',()=>{goal=1;$('form').hidden=true;$('again').hidden=false;$('line').textContent='ไว้ไปเที่ยวกันนะ'+card.to});
+$('again').addEventListener('click',reset);
+$('edit').addEventListener('click',()=>$('panel').showModal());
+$('done').addEventListener('click',()=>{$('panel').close();reset()});
+$('f-photo').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);try{dot=0;sample(await load(u));$('note').textContent='ใส่รูปแล้ว กดดูตัวอย่างได้เลย รูปนี้อยู่ในเครื่องคุณเท่านั้น คนอื่นที่เปิดลิงก์ยังไม่เห็น'}catch{$('note').textContent='เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG'}URL.revokeObjectURL(u)});
+}
+</script>
+</body>
+</html>
